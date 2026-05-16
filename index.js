@@ -14,6 +14,10 @@ const app = express();
 app.use(cors());
 app.use(express.json());
 
+app.get("/health", (req, res) => {
+  res.json({status: "ok"});
+});
+
 const workoutSchema = z.object({
     day: z.number().min(1).max(7),
     exercises: z.string().array(),
